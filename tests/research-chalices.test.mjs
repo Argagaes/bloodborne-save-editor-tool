@@ -6,11 +6,15 @@ import { parseCatalog } from '../src/chalice-engine.mjs';
 test('research maps have unique IDs, valid template records and separate reported crashes', () => {
   const raw=JSON.parse(fs.readFileSync(new URL('../public/data/dungeons.json',import.meta.url)));
   const entries=parseCatalog(raw), research=entries.filter(x=>x.category==='research'||x.category==='research_crash');
-  assert.equal(raw.research.length,242); assert.equal(raw.research_crash.length,145);
+  assert.equal(raw.research.length,320); assert.equal(raw.research_crash.length,67);
   const ids=research.map(x=>x.bytes.slice(0,4).join(','));
   assert.equal(new Set(ids).size,ids.length);
   for(const item of research) assert.deepEqual(item.bytes.slice(0,4),item.bytes.slice(12,16));
   assert.ok(research.some(x=>x.glyph==='1D 05 00 0A' && x.desc.includes('Sheet row 387')));
   assert.ok(research.some(x=>x.glyph==='1D 05 0A 0A' && x.desc.includes('not independently verified')));
+  assert.ok(research.some(x=>x.category==='research' && x.glyph==='1D 05 00 09' && x.desc.includes('Great One Beast') && x.desc.includes('Regular disc: Crash')));
+  assert.ok(research.some(x=>x.category==='research' && x.glyph==='1D 02 00 05' && x.desc.includes('GOTY: Semi-functional') && x.desc.includes('Regular disc: Crash')));
+  assert.ok(research.some(x=>x.category==='research_crash' && x.glyph==='1D 01 00 00' && x.desc.includes('GOTY: Crash')));
+  assert.ok(research.some(x=>x.category==='research_crash' && x.glyph==='1D 01 00 02' && x.desc.includes("Dungeon map doesn't exist")));
   assert.ok(research.some(x=>x.category==='research_crash' && x.desc.includes('Crash')));
 });

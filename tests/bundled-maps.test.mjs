@@ -18,3 +18,13 @@ test('every shortcut map has a bundled image and every located marker fits its c
 test('tested shortcuts retain their original object names in metadata',()=>{
   for(const s of shortcuts.filter(s=>s.verified))assert.ok(s.internalName);
 });
+test('Forbidden Woods first-use elevator flags link the two physical levers',()=>{
+  for(const [flag,objects] of [[12700137,[2701030,2701031]],[12700147,[2701040,2701041]]]){
+    const entry=shortcuts.find(x=>x.eventFlag===flag);
+    assert.equal(entry.locationConfidence,'event-linked object candidate');
+    assert.equal(entry.verified,false);
+    assert.equal(entry.positions.length,2);
+    assert.deepEqual(entry.relatedObjects.filter(x=>x.role==='interaction').map(x=>x.entity).sort(),objects);
+    assert.ok(entry.relatedEvents.includes(flag));
+  }
+});

@@ -15,7 +15,22 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "ObjAct_扉_入口"
+    "internalName": "ObjAct_扉_入口",
+    "relatedEvents": [
+      12200100
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2201001,
+        "name": "o220000_0000",
+        "role": "interaction",
+        "position": [
+          -152.94717,
+          -15.027194,
+          469.7261
+        ]
+      }
+    ]
   },
   {
     "name": "Lever · 00",
@@ -33,7 +48,34 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "ObjAct_レバー00"
+    "internalName": "ObjAct_レバー00",
+    "relatedEvents": [
+      12200110,
+      12200111,
+      12200112
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2201002,
+        "name": "o220001_0000",
+        "role": "animated object",
+        "position": [
+          -280.97296,
+          -10.774473,
+          572.4861
+        ]
+      },
+      {
+        "entity": 2201220,
+        "name": "o220005_0000",
+        "role": "interaction",
+        "position": [
+          -284.06,
+          -9.549999,
+          575.47
+        ]
+      }
+    ]
   },
   {
     "name": "Lever · 02",
@@ -51,7 +93,45 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "ObjAct_レバー02"
+    "internalName": "ObjAct_レバー02",
+    "relatedEvents": [
+      12200120,
+      12200122,
+      12200123,
+      12200124
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2201210,
+        "name": "o220003_0000",
+        "role": "animated object",
+        "position": [
+          -211.2618,
+          -25.240278,
+          542.143
+        ]
+      },
+      {
+        "entity": 2201200,
+        "name": "o220005_0001",
+        "role": "interaction",
+        "position": [
+          -214.34,
+          -20.647999,
+          546.1
+        ]
+      },
+      {
+        "entity": 2201201,
+        "name": "o220005_0002",
+        "role": "interaction",
+        "position": [
+          -208.33,
+          -29.3,
+          541.7
+        ]
+      }
+    ]
   },
   {
     "name": "Door · One-way 01",
@@ -123,7 +203,33 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "ObjAct 教会ルート仕掛け扉レバー（裏）"
+    "internalName": "ObjAct 教会ルート仕掛け扉レバー（裏）",
+    "relatedEvents": [
+      12400155,
+      12400156
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2401208,
+        "name": "o240002_0001",
+        "role": "animated object",
+        "position": [
+          8.722031,
+          1.053732,
+          171.814
+        ]
+      },
+      {
+        "entity": 2401008,
+        "name": "o240001_2002",
+        "role": "interaction",
+        "position": [
+          4.726019,
+          0.094707,
+          179.06421
+        ]
+      }
+    ]
   },
   {
     "name": "Lever · Church elevator, upper / plaza gate, one-way",
@@ -164,7 +270,33 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "ObjAct 広場仕掛け扉レバー（裏）"
+    "internalName": "ObjAct 広場仕掛け扉レバー（裏）",
+    "relatedEvents": [
+      12400125,
+      12400126
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2401207,
+        "name": "o240002_0000",
+        "role": "animated object",
+        "position": [
+          -28.817837,
+          0.307584,
+          182.3677
+        ]
+      },
+      {
+        "entity": 2401006,
+        "name": "o240001_1801",
+        "role": "interaction",
+        "position": [
+          -20.926847,
+          -0.395626,
+          184.53423
+        ]
+      }
+    ]
   },
   {
     "name": "Flag 12409453",
@@ -412,7 +544,7 @@
     "internalName": "ObjAct_扉_孤児院1F正面"
   },
   {
-    "name": "Lever · Door / elevator 02",
+    "name": "Door mechanism · event state",
     "area": "Upper Cathedral Ward",
     "map": "m24_02_00_00",
     "eventFlag": 12420123,
@@ -423,16 +555,39 @@
         -51.439472,
         48.95599,
         277.8674
-      ],
-      [
-        78.85109,
-        49.57403,
-        364.51425
       ]
     ],
-    "locationConfidence": "object action event",
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "ObjAct_レバー_扉 / ObjAct_レバー_エレベーター02"
+    "internalName": "ObjAct_レバー_扉 / ObjAct_レバー_エレベーター02",
+    "relatedEvents": [
+      12420123,
+      12420124,
+      12420140
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2421200,
+        "name": "o241010_1700",
+        "role": "animated object",
+        "position": [
+          -47.48329,
+          48.933617,
+          279.05753
+        ]
+      },
+      {
+        "entity": 2421270,
+        "name": "o240001_1700",
+        "role": "interaction",
+        "position": [
+          -51.439472,
+          48.95599,
+          277.8674
+        ]
+      }
+    ],
+    "researchNote": "This event animates the linked door and checks its interaction. The earlier distant marker was an ambiguous association."
   },
   {
     "name": "Door · Orphanage, second-floor back left",
@@ -509,10 +664,47 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "Objact_SCエレベーターレバー下 / Objact_SCエレベーターレバー上"
+    "internalName": "Objact_SCエレベーターレバー下 / Objact_SCエレベーターレバー上",
+    "relatedEvents": [
+      12500072,
+      12500076,
+      12500077
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2501011,
+        "name": "o250010_0000",
+        "role": "interaction",
+        "position": [
+          -26.999994,
+          65.0,
+          -239.00003
+        ]
+      },
+      {
+        "entity": 2501010,
+        "name": "o259800_0000",
+        "role": "animated object",
+        "position": [
+          -22.8,
+          65.05,
+          -237.5
+        ]
+      },
+      {
+        "entity": 2501012,
+        "name": "o250010_0001",
+        "role": "interaction",
+        "position": [
+          -18.599997,
+          31.0,
+          -236.00002
+        ]
+      }
+    ]
   },
   {
-    "name": "Lever · Shortcut elevator, lower / upper / library mechanism switch",
+    "name": "Library mechanism · event state",
     "area": "Cainhurst",
     "map": "m25_00_00_00",
     "eventFlag": 12500501,
@@ -520,24 +712,40 @@
     "mask": 4,
     "positions": [
       [
-        -18.599997,
-        31.0,
-        -236.00002
-      ],
-      [
-        -26.999994,
-        65.0,
-        -239.00003
-      ],
-      [
         -64.32,
         65.0,
         -280.87
       ]
     ],
-    "locationConfidence": "object action event",
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Objact_SCエレベーターレバー下 / Objact_SCエレベーターレバー上 / 書庫_仕掛けスイッチ"
+    "internalName": "Objact_SCエレベーターレバー下 / Objact_SCエレベーターレバー上 / 書庫_仕掛けスイッチ",
+    "relatedEvents": [
+      12500501
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2501500,
+        "name": "o253000_0000",
+        "role": "animated object",
+        "position": [
+          -53.0,
+          65.000015,
+          -278.8
+        ]
+      },
+      {
+        "entity": 2501501,
+        "name": "o253010_0000",
+        "role": "interaction",
+        "position": [
+          -64.32,
+          65.0,
+          -280.87
+        ]
+      }
+    ],
+    "researchNote": "This event controls the library mechanism and its switch. The previously linked elevator markers belong to a different event."
   },
   {
     "name": "Door · Evil Eye bridge, front / back",
@@ -560,7 +768,22 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "Objact_邪眼橋扉_表 / Objact_邪眼橋扉_裏"
+    "internalName": "Objact_邪眼橋扉_表 / Objact_邪眼橋扉_裏",
+    "relatedEvents": [
+      12601051
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2601051,
+        "name": "o260050_0000",
+        "role": "interaction",
+        "position": [
+          163.77983,
+          1033.0507,
+          -3.011256
+        ]
+      }
+    ]
   },
   {
     "name": "Lever · D00 / D01",
@@ -732,28 +955,132 @@
     "internalName": "ObjAct_ショートカット扉_裏3"
   },
   {
-    "name": "Flag 12700137",
+    "name": "Elevator · door-side lever activation",
     "area": "Forbidden Woods",
     "map": "m27_00_00_00",
     "eventFlag": 12700137,
     "offset": 7769,
     "mask": 64,
-    "positions": [],
-    "locationConfidence": "unknown",
+    "positions": [
+      [
+        -216.8581,
+        -77.792175,
+        274.74518
+      ],
+      [
+        -222.32973,
+        -107.17947,
+        284.22525
+      ]
+    ],
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Flag 12700137"
+    "internalName": "Flag 12700137",
+    "relatedEvents": [
+      12700130,
+      12700131,
+      12700132,
+      12700133,
+      12700136,
+      12700137
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2701032,
+        "name": "o270030_2900",
+        "role": "animated object",
+        "position": [
+          -216.90576,
+          -78.46997,
+          279.0107
+        ]
+      },
+      {
+        "entity": 2701030,
+        "name": "o270003_2900",
+        "role": "interaction",
+        "position": [
+          -216.8581,
+          -77.792175,
+          274.74518
+        ]
+      },
+      {
+        "entity": 2701031,
+        "name": "o270003_2901",
+        "role": "interaction",
+        "position": [
+          -222.32973,
+          -107.17947,
+          284.22525
+        ]
+      }
+    ],
+    "researchNote": "The elevator events check this first-use flag and control both levers. The user reports it enables the door-side lift after the bottom is reached."
   },
   {
-    "name": "Flag 12700147",
+    "name": "Elevator · second lever activation",
     "area": "Forbidden Woods",
     "map": "m27_00_00_00",
     "eventFlag": 12700147,
     "offset": 7770,
     "mask": 16,
-    "positions": [],
-    "locationConfidence": "unknown",
+    "positions": [
+      [
+        -307.1615,
+        -113.64409,
+        317.5951
+      ],
+      [
+        -304.03485,
+        -154.38992,
+        327.19446
+      ]
+    ],
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Flag 12700147"
+    "internalName": "Flag 12700147",
+    "relatedEvents": [
+      12700140,
+      12700141,
+      12700142,
+      12700143,
+      12700146,
+      12700147
+    ],
+    "relatedObjects": [
+      {
+        "entity": 2701042,
+        "name": "o270030_2700",
+        "role": "animated object",
+        "position": [
+          -304.74393,
+          -114.1814,
+          319.50912
+        ]
+      },
+      {
+        "entity": 2701040,
+        "name": "o270003_2700",
+        "role": "interaction",
+        "position": [
+          -307.1615,
+          -113.64409,
+          317.5951
+        ]
+      },
+      {
+        "entity": 2701041,
+        "name": "o270003_2702",
+        "role": "interaction",
+        "position": [
+          -304.03485,
+          -154.38992,
+          327.19446
+        ]
+      }
+    ],
+    "researchNote": "Parallel Forbidden Woods elevator events use this first-use flag and control both levers."
   },
   {
     "name": "Door · Small double door 00, interior 1, push side",
@@ -988,28 +1315,100 @@
     "internalName": "ObjAct_校舎扉1F東0押し"
   },
   {
-    "name": "Flag 13300100",
+    "name": "Animated object · event state",
     "area": "Nightmare Frontier",
     "map": "m33_00_00_00",
     "eventFlag": 13300100,
     "offset": 8264,
     "mask": 8,
-    "positions": [],
-    "locationConfidence": "unknown",
+    "positions": [
+      [
+        68.69672,
+        1502.3315,
+        -16.309177
+      ]
+    ],
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Flag 13300100"
+    "internalName": "Flag 13300100",
+    "relatedEvents": [
+      13300100
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3301100,
+        "name": "o330001_0000",
+        "role": "animated object",
+        "position": [
+          68.69672,
+          1502.3315,
+          -16.309177
+        ]
+      }
+    ],
+    "researchNote": "This flag is associated with an event that animates the marked object after a player reaches a region; its full shortcut role is unverified."
   },
   {
-    "name": "Flag 13300111",
+    "name": "Elevator · lever activation",
     "area": "Nightmare Frontier",
     "map": "m33_00_00_00",
     "eventFlag": 13300111,
     "offset": 8265,
     "mask": 1,
-    "positions": [],
-    "locationConfidence": "unknown",
+    "positions": [
+      [
+        16.675,
+        1492.877,
+        -35.991
+      ],
+      [
+        3.418,
+        1470.837,
+        -35.681
+      ]
+    ],
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Flag 13300111"
+    "internalName": "Flag 13300111",
+    "relatedEvents": [
+      13300110,
+      13300111,
+      13300112,
+      13300113
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3301000,
+        "name": "o330000_0000",
+        "role": "animated object",
+        "position": [
+          10.517902,
+          1492.7053,
+          -35.99087
+        ]
+      },
+      {
+        "entity": 3301010,
+        "name": "o330003_0000",
+        "role": "interaction",
+        "position": [
+          16.675,
+          1492.877,
+          -35.991
+        ]
+      },
+      {
+        "entity": 3301011,
+        "name": "o330003_0001",
+        "role": "interaction",
+        "position": [
+          3.418,
+          1470.837,
+          -35.681
+        ]
+      }
+    ],
+    "researchNote": "The elevator events check this first-use flag and control both levers."
   },
   {
     "name": "Door · One-way",
@@ -1045,34 +1444,196 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "ObjAct_SC扉"
+    "internalName": "ObjAct_SC扉",
+    "relatedEvents": [
+      13401220
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3401100,
+        "name": "o342201_0000",
+        "role": "animated object",
+        "position": [
+          -491.266,
+          1501.0,
+          -428.148
+        ]
+      },
+      {
+        "entity": 3401110,
+        "name": "o342202_0000",
+        "role": "interaction",
+        "position": [
+          -492.879,
+          1500.09,
+          -421.19598
+        ]
+      }
+    ]
   },
   {
-    "name": "Flag 13501108",
+    "name": "Elevator · mechanism state",
     "area": "Research Hall",
     "map": "m35_00_00_00",
     "eventFlag": 13501108,
     "offset": 22890,
     "mask": 8,
-    "positions": [],
-    "locationConfidence": "unknown",
+    "positions": [
+      [
+        -319.03107,
+        1553.0529,
+        -820.5136
+      ],
+      [
+        -319.5533,
+        1526.1276,
+        -828.6092
+      ],
+      [
+        -319.52502,
+        1499.306,
+        -826.89
+      ]
+    ],
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Flag 13501108"
+    "internalName": "Flag 13501108",
+    "relatedEvents": [
+      13501101,
+      13501102,
+      13501103,
+      13501104,
+      13501105
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3501101,
+        "name": "o352001_0051",
+        "role": "interaction",
+        "position": [
+          -319.03107,
+          1553.0529,
+          -820.5136
+        ]
+      },
+      {
+        "entity": 3501102,
+        "name": "o352001_0052",
+        "role": "interaction",
+        "position": [
+          -319.5533,
+          1526.1276,
+          -828.6092
+        ]
+      },
+      {
+        "entity": 3501103,
+        "name": "o352001_0055",
+        "role": "interaction",
+        "position": [
+          -319.52502,
+          1499.306,
+          -826.89
+        ]
+      },
+      {
+        "entity": 3501108,
+        "name": "o353013_0000",
+        "role": "animated object",
+        "position": [
+          -312.25955,
+          1499.2373,
+          -824.37244
+        ]
+      },
+      {
+        "entity": 3501104,
+        "name": "o353011_0000",
+        "role": "animated object",
+        "position": [
+          -312.25955,
+          1499.2373,
+          -824.37244
+        ]
+      },
+      {
+        "entity": 3501100,
+        "name": "o353006_0000",
+        "role": "animated object",
+        "position": [
+          -312.25955,
+          1499.2373,
+          -824.37244
+        ]
+      }
+    ],
+    "researchNote": "Research Hall events check and set this flag while operating the multi-stop elevator; its complete dependencies need testing."
   },
   {
-    "name": "Flag 13501118",
+    "name": "Elevator · lever activation",
     "area": "Research Hall",
     "map": "m35_00_00_00",
     "eventFlag": 13501118,
     "offset": 22891,
     "mask": 2,
-    "positions": [],
-    "locationConfidence": "unknown",
+    "positions": [
+      [
+        -348.988,
+        1583.178,
+        -790.42596
+      ],
+      [
+        -339.35306,
+        1557.3722,
+        -795.088
+      ]
+    ],
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Flag 13501118"
+    "internalName": "Flag 13501118",
+    "relatedEvents": [
+      13501111,
+      13501112,
+      13501113,
+      13501114,
+      13501115
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3501106,
+        "name": "o352000_0000",
+        "role": "interaction",
+        "position": [
+          -348.988,
+          1583.178,
+          -790.42596
+        ]
+      },
+      {
+        "entity": 3501107,
+        "name": "o352000_0003",
+        "role": "interaction",
+        "position": [
+          -339.35306,
+          1557.3722,
+          -795.088
+        ]
+      },
+      {
+        "entity": 3501105,
+        "name": "o353500_0000",
+        "role": "animated object",
+        "position": [
+          -345.1904,
+          1558.125,
+          -791.7666
+        ]
+      }
+    ],
+    "researchNote": "Research Hall elevator events check this flag and control both levers."
   },
   {
-    "name": "Lever · Rotating pillar mechanism",
+    "name": "Elevator · lever activation",
     "area": "Research Hall",
     "map": "m35_00_00_00",
     "eventFlag": 13501128,
@@ -1080,14 +1641,59 @@
     "mask": 128,
     "positions": [
       [
-        -355.6003,
-        1629.3997,
-        -824.3335
+        -369.74765,
+        1603.4263,
+        -795.3792
+      ],
+      [
+        -361.19702,
+        1583.116,
+        -795.17596
       ]
     ],
-    "locationConfidence": "object action event",
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "ObjAct_回転レバー_柱ギミック"
+    "internalName": "ObjAct_回転レバー_柱ギミック",
+    "relatedEvents": [
+      13501121,
+      13501122,
+      13501123,
+      13501124,
+      13501125
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3501111,
+        "name": "o352000_0002",
+        "role": "interaction",
+        "position": [
+          -369.74765,
+          1603.4263,
+          -795.3792
+        ]
+      },
+      {
+        "entity": 3501112,
+        "name": "o352000_0001",
+        "role": "interaction",
+        "position": [
+          -361.19702,
+          1583.116,
+          -795.17596
+        ]
+      },
+      {
+        "entity": 3501110,
+        "name": "o353501_0000",
+        "role": "animated object",
+        "position": [
+          -365.754,
+          1583.8093,
+          -791.9246
+        ]
+      }
+    ],
+    "researchNote": "Research Hall elevator events check this flag and control both elevator levers; the earlier rotating-pillar marker was a separate mechanism."
   },
   {
     "name": "Flag 13501213",
@@ -1117,7 +1723,22 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "ObjAct_扉_時計塔汎用0_右1F_一通解除後"
+    "internalName": "ObjAct_扉_時計塔汎用0_右1F_一通解除後",
+    "relatedEvents": [
+      13501250
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3501160,
+        "name": "o351002_0002",
+        "role": "interaction",
+        "position": [
+          -336.6006,
+          1557.3413,
+          -801.06384
+        ]
+      }
+    ]
   },
   {
     "name": "Lever · Elevator, upper",
@@ -1135,19 +1756,109 @@
     ],
     "locationConfidence": "object action event",
     "verified": false,
-    "internalName": "ObjAct_エレベーター_レバー_上"
+    "internalName": "ObjAct_エレベーター_レバー_上",
+    "relatedEvents": [
+      13601100,
+      13601101,
+      13601102,
+      13601103,
+      13601104
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3601100,
+        "name": "o360000_0000",
+        "role": "animated object",
+        "position": [
+          -657.2,
+          1614.7,
+          -884.196
+        ]
+      },
+      {
+        "entity": 3601101,
+        "name": "o360010_0000",
+        "role": "interaction",
+        "position": [
+          -656.2,
+          1614.7,
+          -880.1067
+        ]
+      },
+      {
+        "entity": 3601102,
+        "name": "o360010_0001",
+        "role": "interaction",
+        "position": [
+          -649.27014,
+          1586.9,
+          -892.4726
+        ]
+      }
+    ]
   },
   {
-    "name": "Flag 13601108",
+    "name": "Elevator · lever activation",
     "area": "Fishing Hamlet",
     "map": "m36_00_00_00",
     "eventFlag": 13601108,
     "offset": 23015,
     "mask": 8,
-    "positions": [],
-    "locationConfidence": "unknown",
+    "positions": [
+      [
+        -656.2,
+        1614.7,
+        -880.1067
+      ],
+      [
+        -649.27014,
+        1586.9,
+        -892.4726
+      ]
+    ],
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Flag 13601108"
+    "internalName": "Flag 13601108",
+    "relatedEvents": [
+      13601101,
+      13601102,
+      13601103,
+      13601104,
+      13601105
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3601101,
+        "name": "o360010_0000",
+        "role": "interaction",
+        "position": [
+          -656.2,
+          1614.7,
+          -880.1067
+        ]
+      },
+      {
+        "entity": 3601102,
+        "name": "o360010_0001",
+        "role": "interaction",
+        "position": [
+          -649.27014,
+          1586.9,
+          -892.4726
+        ]
+      },
+      {
+        "entity": 3601100,
+        "name": "o360000_0000",
+        "role": "animated object",
+        "position": [
+          -657.2,
+          1614.7,
+          -884.196
+        ]
+      }
+    ],
+    "researchNote": "Fishing Hamlet elevator events check this flag and control both levers."
   },
   {
     "name": "Door · Lighthouse",
@@ -1186,15 +1897,37 @@
     "internalName": "ObjAct_扉_養殖槽"
   },
   {
-    "name": "Flag 13601312",
+    "name": "Interactive object · event state",
     "area": "Fishing Hamlet",
     "map": "m36_00_00_00",
     "eventFlag": 13601312,
     "offset": 23041,
     "mask": 128,
-    "positions": [],
-    "locationConfidence": "unknown",
+    "positions": [
+      [
+        -636.8447,
+        1594.3,
+        -814.2387
+      ]
+    ],
+    "locationConfidence": "event-linked object candidate",
     "verified": false,
-    "internalName": "Flag 13601312"
+    "internalName": "Flag 13601312",
+    "relatedEvents": [
+      13601312
+    ],
+    "relatedObjects": [
+      {
+        "entity": 3601305,
+        "name": "o368100_0000",
+        "role": "animated object",
+        "position": [
+          -636.8447,
+          1594.3,
+          -814.2387
+        ]
+      }
+    ],
+    "researchNote": "The marked object appears in this event; its exact relationship to the shortcut flag remains unverified."
   }
 ]

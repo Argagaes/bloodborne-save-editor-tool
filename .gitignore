@@ -9,5 +9,10 @@ dist/
 *.zip
 *.bak
 
+# Local research notes, extracted game data, scripts, and test captures.
+/docs/
+/research/
+/tools/
+
 src-tauri/target/
 src-tauri/gen/

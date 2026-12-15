@@ -1,6 +1,10 @@
+import {STAT_NAMES,baseStatValues} from './character-stat-rules.js';
+import armorResistance from './armor-resistances.json' with {type:'json'};
+import baseResistance from './base-resistances.json' with {type:'json'};
+import insightResistance from './insight-resistances.json' with {type:'json'};
 // Binary layouts ported from src-tauri/src/data_handling. All writes are local.
 import { readAltars, writeAltar } from './chalice-engine.mjs';
-import { SPECIAL_GEMS } from './gem-special.js';
+import { SPECIAL_GEMS, isCurseEffect, defaultCurse } from './gem-special.js';
 
 export const SHAPES = { 2147483648: 'Closed', 1: 'Radial', 2: 'Triangle', 4: 'Waning', 8: 'Circle', 63: 'Droplet' };
 export function integer(value, max = 0xffffffff) {
@@ -79,7 +83,9 @@ export class SaveEditor {
           slots:ga===undefined?[]:Array.from({length:5},(_,j)=>({offset:ga+20+j*8,shape:this.u32(ga+20+j*8),gem:this.u32(ga+24+j*8)}))});
       }
     }
-    for(const u of this.upgrades) if(!u.location) u.location='equipped';
+    const equippedIds=new Set();
+    for(const offset of this.equipment.values()) for(let i=0;i<5;i++) { const id=this.u32(offset+24+i*8); if(id) equippedIds.add(id); }
+    for(const u of this.upgrades) if(!u.location) u.location=equippedIds.has(u.id)?'equipped':'unreferenced';
   }
   transaction(label, action) {
     const before = this.bytes.slice();
@@ -115,6 +121,68 @@ export class SaveEditor {
   altars(catalog) { return readAltars(this.bytes, this.inventoryOffset, catalog); }
   replaceAltar(slot, dungeon) { writeAltar(this.bytes, this.inventoryOffset, slot, dungeon); }
   setStat(name,value) { const s=this.data.offsets.find(s=>s.name===name); if(!s) throw Error('Unknown attribute.'); const n=integer(value,s.length===1?255:0xffffffff); for(let i=0;i<s.times;i++) this.put(this.usernameOffset+s.rel_offset+4*i,n,s.length); }
+  equippedArmorResistance() {
+    // The four equipped armor instance handles start at character +0x1a5.
+    const totals=[0,0,0,0,0];
+    for(let i=0;i<4;i++) {
+      const handle=this.u32(this.usernameOffset+0x1a5+i*4);
+      if(handle===0 || handle===0xffffffff) continue;
+      if((handle>>>24)!==0x90) return null;
+      const entry=[...this.equipment.entries()].find(([key])=>Number(key.split(':')[0])===handle);
+      if(!entry) return null;
+      const id=this.u32(entry[1]+4)&0x0fffffff, row=armorResistance[id];
+      if(!row) return null;
+      [row.poison,row.blood,row.disease,row.curse,row.beast].forEach((value,j)=>totals[j]+=value);
+    }
+    return totals;
+  }
+  setCharacterAttribute(name,value) {
+    if(!STAT_NAMES.includes(name)) throw Error('Choose a character attribute.');
+    const n=integer(value),stats={...this.stats,[name]:n};
+    const warnings=[];
+    const level=STAT_NAMES.reduce((sum,key)=>sum+stats[key],0)-50;
+    const resource=name==='Vitality'?'Health':name==='Endurance'?'Stamina':null;
+    if(resource) {
+      const key=resource==='Health'?'hp':'stamina',oldBase=baseStatValues(this.stats)[key],newBase=baseStatValues(stats)[key];
+      const spec=this.data.offsets.find(s=>s.name===resource);
+      // Only a full, unmodified triple is understood well enough to update automatically.
+      if(oldBase!=null && newBase!=null && spec && Array.from({length:3},(_,i)=>this.u32(this.usernameOffset+spec.rel_offset+4*i)).every(v=>v===oldBase)) this.setStat(resource,newBase);
+    }
+    if(name==='Endurance' && n!==this.stats.Endurance) {
+      const old=baseResistance[this.stats.Endurance], next=baseResistance[n], armor=this.equippedArmorResistance();
+      if(!old || !next) warnings.push('Resistance values were not updated because the old or new Endurance is outside the researched range.');
+      else if(!armor) warnings.push('Resistance values were not updated because the equipped armor could not be identified.');
+      else for(let i=0;i<3;i++) {
+        const offset=this.usernameOffset+89+i*4;
+        // Preserve values containing rune, effect or unknown bonuses.
+        if(this.u32(offset)===old[i]+armor[i]) this.put(offset,next[i]+armor[i]);
+        else warnings.push(`${['Poison','Blood','Disease'][i]} resistance was not updated because it has an unexplained difference from the expected base and armor values.`);
+      }
+    }
+    this.setStat(name,n);
+    if(Number.isSafeInteger(level)&&level>=0&&level<=0xffffffff) this.setStat('Level',level);
+    return warnings;
+  }
+  setCharacterInsight(value) {
+    const n=integer(value), warnings=[];
+    if(n!==this.stats.Insight) {
+      const old=insightResistance[this.stats.Insight],next=insightResistance[n],armor=this.equippedArmorResistance();
+      if(!old || !next) warnings.push('Frenzy resistance and Beasthood were not updated because the old or new Insight is outside the researched range.');
+      else if(!armor) warnings.push('Frenzy resistance and Beasthood were not updated because the equipped armor could not be identified.');
+      else for(let i=0;i<2;i++) {
+        const offset=this.usernameOffset+101+i*4;
+        if(this.u32(offset)===old[i]+armor[i+3]) this.put(offset,next[i]+armor[i+3]);
+        else warnings.push(`${['Frenzy resistance','Beasthood'][i]} was not updated because it has an unexplained difference from the expected base and armor values.`);
+      }
+    }
+    this.setStat('Insight',n);return warnings;
+  }
+  resetBaseResources() {
+    const {hp,stamina}=baseStatValues(this.stats);
+    if(hp==null||stamina==null) throw Error('Base HP or stamina is unknown for the current attributes.');
+    this.setStat('Health',hp);this.setStat('Stamina',stamina);
+  }
+  setCharacterOrigin(origin) { this.setStat('Origin',integer(origin,8)); }
   setName(value) { if(!/^[\x20-\x7e]{1,16}$/.test(value)) throw Error('Use 1–16 printable ASCII characters.'); for(let i=0;i<16;i++) this.bytes[this.usernameOffset+1+2*i]=value.charCodeAt(i)||0; }
   quantity(article,n) { if(article.family!=='item'||article.category==='key') throw Error('This item quantity cannot be edited.'); this.put(article.offset+12,integer(n)); }
   transform(article,id) {
@@ -177,6 +245,43 @@ export class SaveEditor {
     const record=new Uint8Array(40),v=new DataView(record.buffer);
     [id,source,template.kind,template.shape,...template.effects].forEach((n,j)=>v.setUint32(j*4,integer(n),true));
     const next=new Uint8Array(this.bytes.length); next.set(this.bytes.subarray(0,empty)); next.set(record,empty); next.set(this.bytes.subarray(empty+8,this.bytes.length-32),empty+40); this.bytes=next;
+  }
+  cloneGem(upgrade) {
+    const current=this.upgrades.find(u=>u.id===upgrade?.id && u.offset===upgrade.offset);
+    if(!current || current.kind!==1 || current.location==='unreferenced') throw Error('Select an existing blood gem to clone.');
+    this.addUpgrade({kind:1,source:current.source,shape:current.shape,effects:[...current.effects]},current.location==='storage'?'storage':'inventory');
+  }
+  cloneRune(upgrade) {
+    const current=this.upgrades.find(u=>u.id===upgrade?.id && u.offset===upgrade.offset);
+    if(!current || current.kind!==2 || current.location==='unreferenced') throw Error('Select an existing Caryll rune to clone.');
+    this.addUpgrade({kind:2,source:current.source,shape:current.shape,effects:[...current.effects]},current.location==='storage'?'storage':'inventory');
+  }
+  removeUpgrade(upgrade) {
+    const current=this.upgrades.find(u=>u.id===upgrade?.id && u.offset===upgrade.offset);
+    if(!current || !['inventory','storage'].includes(current.location) || current.inventoryOffset===undefined) throw Error('Only loose gems and runes in inventory or storage can be removed.');
+    for(const offset of this.equipment.values()) for(let i=0;i<5;i++) if(this.u32(offset+24+i*8)===current.id) throw Error('This upgrade is still equipped. Unequip it before removing it.');
+    const slot=current.inventoryOffset;
+    if(this.u32(slot+4)!==current.id || this.u32(slot+8)!==current.source) throw Error('The inventory entry changed; select it again.');
+    this.put(slot+4,0);this.put(slot+8,0xffffffff);this.put(slot+12,0);
+  }
+  removeArticle(article) {
+    const current=this.articles.find(a=>a.offset===article?.offset && a.first===article.first && a.second===article.second);
+    if(!current) throw Error('The inventory entry changed; select it again.');
+    if(current.family==='weapon') for(const slot of current.slots) if(slot.gem) { if(!this.upgrades.some(u=>u.id===slot.gem && u.kind===1)) throw Error('A socketed gem could not be identified; the weapon was not removed.'); this.unequip(slot,current.location==='storage'?'storage':'inventory'); }
+    this.put(current.offset+4,0);this.put(current.offset+8,0xffffffff);this.put(current.offset+12,0);
+  }
+  setGemCursed(upgrade,enabled) {
+    if(upgrade?.kind!==1 || typeof enabled!=='boolean') throw Error('Choose a blood gem.');
+    const effects=this.data.upgrades.gemEffects, curse=id=>isCurseEffect(effects[id]);
+    if(curse(upgrade.effects[0])) throw Error('The primary effect is itself a negative effect. Choose a different primary effect first.');
+    const indexes=upgrade.effects.map((id,i)=>i>0&&curse(id)?i:-1).filter(i=>i>0);
+    if(enabled && !indexes.length) {
+      const slot=upgrade.effects.lastIndexOf(0xffffffff);
+      if(slot<1) throw Error('No empty effect slot. Clear an effect before adding a curse.');
+      const id=defaultCurse(effects,upgrade.effects[0]);
+      if(id===0xffffffff) throw Error('No suitable curse effect is available.');
+      this.setEffect(upgrade,slot,id);
+    } else if(!enabled) for(const index of indexes) this.setEffect(upgrade,index,0xffffffff);
   }
   slotShape(slot,shape) { shape=integer(shape); if(!SHAPES[shape]) throw Error('Invalid shape.'); if(shape===0x80000000 && slot.gem) throw Error('Unequip the gem before closing this slot.'); this.put(slot.offset,shape); }
   equip(slot,upgrade) {

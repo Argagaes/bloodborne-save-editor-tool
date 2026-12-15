@@ -1,6 +1,6 @@
 {
   "productName": "Bloodborne Save Editor",
-  "version": "1.0.1",
+  "version": "1.2.0",
   "identifier": "com.argagaes.bloodbornesaveeditor",
   "build": {
     "beforeBuildCommand": "npm run build",
@@ -9,6 +9,7 @@
     "frontendDist": "../dist"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "title": "Bloodborne Save Editor",
