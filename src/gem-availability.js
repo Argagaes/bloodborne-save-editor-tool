@@ -44,7 +44,7 @@ export function gemAvailability(primary,shape,extra,effects) {
   if(primary===null)return {label:'Not assessed',detail:'Choose a primary effect.'};
   const unique=specialGemFor(primary,shape);
   if(unique && shape===unique.shape) {
-    if(unique.extra.every((id,i)=>id===extra[i]))return {label:'Verified',detail:'Matches a fixed special-gem record in the game data; in-game behavior has not been tested.'};
+    if(unique.extra.every((id,i)=>id===extra[i]))return {label:'Verified',detail:'Matches a fixed special-gem record in the game data.'};
     return {label:'Unobtainable from this source',detail:'This special gem has fixed effects in the game data. The chosen combination can still be added as a custom gem.'};
   }
   const evidence=glyphEvidence(primary,effects);

@@ -8,7 +8,7 @@ export default function LeagueResearch({editor,act,revision}) {
   const impurity=editor.upgrades.filter(u=>u.kind===2&&u.effects.some(id=>editor.effectInfo(id).name==='Impurity'));
   return <section className="panel quest-research">
     <div className="panel-heading"><div><span className="eyebrow">Experimental</span><h3>The League</h3></div></div>
-    <p>Track the League's Vermin progress, Valtr and related reward flags. Save flag locations are inferred; individual changes and their effects on the quest have not been tested. The game may recalculate some flags.</p>
+    <p>Track the League's Vermin progress, Valtr and related reward flags. Save flag locations are inferred; The game may recalculate some flags.</p>
     <p>Oath rune <strong>Impurity</strong>: {impurity.length?impurity.map(u=>u.location||'unknown location').join(', '):'not found in parsed upgrades'}.</p>
     <h4>Vermin</h4>
     <HeldItemEditor editor={editor} act={act} revision={revision} id={1700} name="Uncrushed Vermin"/>
